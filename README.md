@@ -1,2 +1,2 @@
-# infra_code
+# Infrastructure
 Infrastructure code eg. ansible, docker-compose
