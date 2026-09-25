@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - "digitalocean/**"
+  workflow_dispatch:
 
 # REQUIRED: This block allows GitHub to request the OIDC token from the cloud provider
 permissions:
