@@ -23,7 +23,7 @@ terraform {
 
 # resource "tfe_workspace_settings" "settings" {
 #   workspace_id   = tfe_workspace.do_space.id
-#   execution_mode = "local" # Or "local"
+#   execution_mode = "local" Or "local"
 # }
 
 # variable "do_token" {}
