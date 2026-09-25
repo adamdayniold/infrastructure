@@ -1,0 +1,26 @@
+name: 🚨 Manual Destroy DigitalOcean Infrastructure
+
+# ◄ CRITICAL: This enables the manual "Run workflow" trigger button in GitHub UI
+on:
+  workflow_dispatch:
+
+jobs:
+  destroy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          cli_config_credentials_token: ${{ secrets.TF_API_TOKEN }}
+
+      - name: Terraform Init & Destroy
+        working-directory: ./digitalocean
+        # Uses -auto-approve so the automation executes without waiting for manual confirmation text
+        run: |
+          terraform init
+          terraform destroy -auto-approve
+        env:
+          DIGITALOCEAN_TOKEN: ${{ secrets.DIGITALOCEAN_TOKEN }}

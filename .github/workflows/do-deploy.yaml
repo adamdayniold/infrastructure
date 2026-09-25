@@ -1,0 +1,33 @@
+name: Terraform Deployment via OIDC to Digital Ocean
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "digitalocean/**"
+
+# REQUIRED: This block allows GitHub to request the OIDC token from the cloud provider
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  terraform:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          cli_config_credentials_token: ${{ secrets.TF_API_TOKEN }}
+
+      - name: Terraform Init & Apply
+        working-directory: ./digitalocean
+        run: |
+          terraform init
+          terraform plan -auto-approve
+        env:
+          DIGITALOCEAN_TOKEN: ${{ secrets.DIGITALOCEAN_TOKEN }}
