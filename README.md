@@ -1,2 +1,2 @@
 # Infrastructure
-Infrastructure code eg. ansible, docker-compose
+Terraform infrastructure provisioning
