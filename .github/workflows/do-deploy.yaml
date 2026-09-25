@@ -28,6 +28,6 @@ jobs:
         working-directory: ./digitalocean
         run: |
           terraform init
-          terraform plan -auto-approve
+          terraform apply -auto-approve
         env:
           DIGITALOCEAN_TOKEN: ${{ secrets.DIGITALOCEAN_TOKEN }}
