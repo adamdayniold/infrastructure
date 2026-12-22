@@ -16,20 +16,6 @@ terraform {
   }
 }
 
-# resource "tfe_workspace" "do_space" {
-#   name         = "crud-mongodb-workspace"
-#   organization = "ad-learning"
-# }
-
-# resource "tfe_workspace_settings" "settings" {
-#   workspace_id   = tfe_workspace.do_space.id
-#   execution_mode = "local" Or "local"
-# }
-
-# variable "do_token" {}
-# variable "pvt_key" {}
-
-
 provider "digitalocean" {}
 
 data "digitalocean_ssh_key" "terraform" {
@@ -55,7 +41,7 @@ resource "digitalocean_firewall" "web_firewall" {
   inbound_rule {
     protocol         = "tcp"
     port_range       = "22"
-    source_addresses = ["0.0.0.0/0", "::/0"] # Or restrict to your IP
+    source_addresses = ["0.0.0.0/0", "::/0"] # Open to the internet so GitHub Actions runners can reach it. key-only login
   }
 
   inbound_rule {
@@ -76,21 +62,14 @@ resource "digitalocean_firewall" "web_firewall" {
     port_range            = "all"
     destination_addresses = ["0.0.0.0/0", "::/0"]
   }
+
+  outbound_rule {
+    protocol              = "udp"
+    port_range            = "all"
+    destination_addresses = ["0.0.0.0/0", "::/0"]
+  }
 }
 
 output "crud-mongo" {
   value = digitalocean_droplet.crud-mongo.ipv4_address
 }
-
-# Allow all outbound traffic (safest for general server updates and internet access)
-# outbound_rule {
-#   protocol              = "tcp"
-#   port_range            = "all"
-#   destination_addresses = ["0.0.0.0/0", "::/0"]
-# }
-
-# outbound_rule {
-#   protocol              = "udp"
-#   port_range            = "all"
-#   destination_addresses = ["0.0.0.0/0", "::/0"]
-# }

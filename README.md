@@ -1,2 +1,81 @@
 # Infrastructure
-Terraform infrastructure provisioning
+
+Terraform code for my personal DigitalOcean lab. It creates one Ubuntu droplet
+and a firewall, with the state stored in HCP Terraform. The server itself is
+configured by a separate Ansible repo (see below).
+
+## What it sets up
+
+Defined in [`digitalocean/main.tf`](digitalocean/main.tf):
+
+- 1 droplet `crud-mongo`: Ubuntu 24.04, `s-1vcpu-1gb`, region `sgp1`,
+  tagged `crud-mongodb` and `stage`
+- 1 firewall: inbound TCP 22 (SSH), 80 (HTTP) and 443 (HTTPS) from anywhere,
+  outbound TCP to anywhere
+- Looks up an existing SSH key in my DigitalOcean account (named
+  `Adam-Macbook`) and installs it on the droplet
+- Outputs the droplet's public IPv4 address
+
+## Prerequisites
+
+- Terraform `>= 1.0.0` (DigitalOcean provider `~> 2.0`)
+- A DigitalOcean account, an API token, and an SSH key uploaded to the account
+  with the name used in `main.tf`
+- An HCP Terraform account with the organization and workspace named in the
+  `cloud` block of `main.tf`
+
+## How to run it
+
+```bash
+cd digitalocean
+terraform login                       # once, for HCP Terraform
+export DIGITALOCEAN_TOKEN="<your token>"
+terraform init
+terraform plan
+terraform apply                       # creates billable resources
+```
+
+To check the code without any account or credentials:
+
+```bash
+terraform fmt -check
+terraform init -backend=false
+terraform validate
+```
+
+## GitHub Actions
+
+Both workflows are **manual only** (`workflow_dispatch`). Run them from the
+Actions tab. They need the repo secrets `DIGITALOCEAN_TOKEN` and `TF_API_TOKEN`.
+
+- `do-deploy.yaml`: `terraform apply -auto-approve`
+- `do-destroy.yaml`: `terraform destroy -auto-approve`
+
+## Related repo
+
+Server configuration (Docker, nginx, firewall on the host) is in
+[configuration](https://github.com/adamdayniold/configuration). **[CONFIRM link]**
+
+## Limits
+
+- Personal lab, **not production**. The workspace is named `...-production`
+  but the droplet is tagged `stage`. **[CONFIRM or rename]**
+- SSH (port 22) is open to the whole internet. Access relies on key-only login.
+  A real setup would use a VPN or bastion host.
+- Ports 80 and 443 are open, but HTTPS is not set up.
+- Single droplet: no high availability, backups or monitoring.
+- The firewall allows outbound TCP only. DNS and time sync use UDP, so this
+  may break name lookups. I have not tested this.
+- Deployment is manual-only so the lab cannot create costs by accident.
+- **[CONFIRM: I ran `terraform apply` successfully on <date> / I have not
+  applied the current code.]** Say exactly one of these.
+- No automated tests. Only `terraform fmt` and `validate` have been run.
+
+## Decisions
+
+- State is kept in HCP Terraform, so no state files live in this repo.
+- Deploy and destroy are manual-only, because the DigitalOcean free tier ended
+  and I do not want pushes to create billable resources.
+- SSH is left open because the Ansible workflow runs on GitHub-hosted runners
+  whose IP addresses change.
+- Removed unused commented-out code (an earlier `tfe_workspace` attempt).
