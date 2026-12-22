@@ -80,3 +80,5 @@ Server configuration (Docker, nginx, firewall on the host) is in
 - SSH is left open because the Ansible workflow runs on GitHub-hosted runners
   whose IP addresses change.
 - Removed unused commented-out code (an earlier `tfe_workspace` attempt).
+
+Licensed under the MIT License. See [LICENSE](LICENSE).
