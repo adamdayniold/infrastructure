@@ -45,11 +45,13 @@ terraform validate
 
 ## GitHub Actions
 
-Both workflows are **manual only** (`workflow_dispatch`). Run them from the
+The deploy and destroy workflows are **manual only** (`workflow_dispatch`). Run them from the
 Actions tab. They need the repo secrets `DIGITALOCEAN_TOKEN` and `TF_API_TOKEN`.
 
 - `do-deploy.yaml`: `terraform apply -auto-approve`
 - `do-destroy.yaml`: `terraform destroy -auto-approve`
+
+A third workflow, `terraform-check.yaml`, runs `terraform fmt -check` and `terraform validate` on every push and pull request. It needs no secrets and never touches DigitalOcean.
 
 ## Related repo
 
