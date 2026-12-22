@@ -54,21 +54,20 @@ Actions tab. They need the repo secrets `DIGITALOCEAN_TOKEN` and `TF_API_TOKEN`.
 ## Related repo
 
 Server configuration (Docker, nginx, firewall on the host) is in
-[configuration](https://github.com/adamdayniold/configuration). **[CONFIRM link]**
+[configuration](https://github.com/adamdayniold/configuration).
 
 ## Limits
 
-- Personal lab, **not production**. The workspace is named `...-production`
-  but the droplet is tagged `stage`. **[CONFIRM or rename]**
-- SSH (port 22) is open to the whole internet. Access relies on key-only login.
-  A real setup would use a VPN or bastion host.
+- Personal lab, **not production**. The HCP workspace is named
+  `crud-mongodb-production`, but the droplet is tagged `stage`.
+- SSH (port 22) is open to the whole internet. An SSH key is installed on the droplet.
+  I did not harden SSH further
 - Ports 80 and 443 are open, but HTTPS is not set up.
 - Single droplet: no high availability, backups or monitoring.
 - The firewall allows outbound TCP only. DNS and time sync use UDP, so this
   may break name lookups. I have not tested this.
 - Deployment is manual-only so the lab cannot create costs by accident.
-- **[CONFIRM: I ran `terraform apply` successfully on <date> / I have not
-  applied the current code.]** Say exactly one of these.
+- I ran `terraform apply` successfully on September 2026 (the droplet was created).
 - No automated tests. Only `terraform fmt` and `validate` have been run.
 
 ## Decisions

@@ -41,7 +41,7 @@ resource "digitalocean_firewall" "web_firewall" {
   inbound_rule {
     protocol         = "tcp"
     port_range       = "22"
-    source_addresses = ["0.0.0.0/0", "::/0"] # Open to the internet so GitHub Actions runners can reach it. key-only login
+    source_addresses = ["0.0.0.0/0", "::/0"] # Open to the internet so GitHub Actions runners can reach it
   }
 
   inbound_rule {

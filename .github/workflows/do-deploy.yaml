@@ -1,11 +1,9 @@
-name: Terraform Deployment via OIDC to Digital Ocean
+name: Terraform Deploy to Digital Ocean
 
 on:
   workflow_dispatch:
 
-# REQUIRED: This block allows GitHub to request the OIDC token from the cloud provider
 permissions:
-  id-token: write
   contents: read
 
 jobs:
