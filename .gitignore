@@ -12,6 +12,21 @@ crash.*.log
 # Sensitive variable files containing local overrides
 *.tfvars
 *.tfvars.json
+# ...but keep placeholder examples that are safe to share
+!*.tfvars.example
+
+# Saved plans can contain secret values
+*.tfplan
+tfplan
+
+# Environment files and keys (use .env.example for placeholders)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa*
+id_ed25519*
 
 # Override files
 override.tf
