@@ -1,6 +1,6 @@
-name: 🚨 Manual Destroy DigitalOcean Infrastructure
+name: Manual Destroy DigitalOcean Infrastructure
 
-# ◄ CRITICAL: This enables the manual "Run workflow" trigger button in GitHub UI
+# Manual trigger only: adds the "Run workflow" button in the GitHub UI
 on:
   workflow_dispatch:
 
@@ -18,7 +18,8 @@ jobs:
 
       - name: Terraform Init & Destroy
         working-directory: ./digitalocean
-        # Uses -auto-approve so the automation executes without waiting for manual confirmation text
+        # -auto-approve skips Terraform's own prompt. The confirm input
+        # above is the safety check.
         run: |
           terraform init
           terraform destroy -auto-approve
