@@ -73,6 +73,8 @@ Server configuration (Docker, nginx, firewall on the host) is in
 - I ran `terraform apply` successfully on September 2026 (the droplet was created).
 - The droplet from the September run has been destroyed. Nothing is running.
 - No automated tests. Only `terraform fmt` and `validate` have been run.
+- The destroy confirmation was added after the droplet was destroyed, so
+  has not been run.
 
 ## Decisions
 
@@ -83,5 +85,7 @@ Server configuration (Docker, nginx, firewall on the host) is in
   whose IP addresses change.
 - Removed unused commented-out code (an earlier `tfe_workspace` attempt).
 - Outbound UDP is allowed alongside TCP, because DNS and time sync need it.
+- The destroy workflow needs the text `destroy` typed in as an input before
+  it runs.
 
 Licensed under the MIT License. See [LICENSE](LICENSE).

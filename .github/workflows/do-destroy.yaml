@@ -3,11 +3,24 @@ name: Manual Destroy DigitalOcean Infrastructure
 # Manual trigger only: adds the "Run workflow" button in the GitHub UI
 on:
   workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Type "destroy" to confirm'
+        required: true
 
 jobs:
   destroy:
     runs-on: ubuntu-latest
     steps:
+      - name: Check confirmation
+        env:
+          CONFIRM: ${{ inputs.confirm }}
+        run: |
+          if [ "$CONFIRM" != "destroy" ]; then
+            echo "Confirmation text must be exactly 'destroy'. Stopping."
+            exit 1
+          fi
+
       - name: Checkout Code
         uses: actions/checkout@v4
 
