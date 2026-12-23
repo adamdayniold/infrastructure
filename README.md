@@ -74,7 +74,7 @@ Server configuration (Docker, nginx, firewall on the host) is in
 - The droplet from the September run has been destroyed. Nothing is running.
 - No automated tests. Only `terraform fmt` and `validate` have been run.
 - The destroy confirmation was added after the droplet was destroyed, so
-  has not been run.
+  it has not been run.
 
 ## Decisions
 
@@ -87,5 +87,8 @@ Server configuration (Docker, nginx, firewall on the host) is in
 - Outbound UDP is allowed alongside TCP, because DNS and time sync need it.
 - The destroy workflow needs the text `destroy` typed in as an input before
   it runs.
+- The workspace name `crud-mongodb-production` and the droplet tag
+  `stage` are left as they are. This is a personal lab, not a production
+  system.
 
 Licensed under the MIT License. See [LICENSE](LICENSE).
