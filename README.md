@@ -11,7 +11,7 @@ Defined in [`digitalocean/main.tf`](digitalocean/main.tf):
 - 1 droplet `crud-mongo`: Ubuntu 24.04, `s-1vcpu-1gb`, region `sgp1`,
   tagged `crud-mongodb` and `stage`
 - 1 firewall: inbound TCP 22 (SSH), 80 (HTTP) and 443 (HTTPS) from anywhere,
-  outbound TCP to anywhere
+  outbound TCP and UDP to anywhere
 - Looks up an existing SSH key in my DigitalOcean account (named
   `Adam-Macbook`) and installs it on the droplet
 - Outputs the droplet's public IPv4 address
@@ -66,10 +66,12 @@ Server configuration (Docker, nginx, firewall on the host) is in
   I did not harden SSH further
 - Ports 80 and 443 are open, but HTTPS is not set up.
 - Single droplet: no high availability, backups or monitoring.
-- The firewall allows outbound TCP only. DNS and time sync use UDP, so this
-  may break name lookups. I have not tested this.
+- The firewall allows outbound TCP and UDP (UDP is needed for DNS and time
+  sync). The UDP rule was added after the September run and has never been
+  applied, so it is untested.
 - Deployment is manual-only so the lab cannot create costs by accident.
 - I ran `terraform apply` successfully on September 2026 (the droplet was created).
+- The droplet from the September run has been destroyed. Nothing is running.
 - No automated tests. Only `terraform fmt` and `validate` have been run.
 
 ## Decisions
@@ -80,5 +82,6 @@ Server configuration (Docker, nginx, firewall on the host) is in
 - SSH is left open because the Ansible workflow runs on GitHub-hosted runners
   whose IP addresses change.
 - Removed unused commented-out code (an earlier `tfe_workspace` attempt).
+- Outbound UDP is allowed alongside TCP, because DNS and time sync need it.
 
 Licensed under the MIT License. See [LICENSE](LICENSE).
